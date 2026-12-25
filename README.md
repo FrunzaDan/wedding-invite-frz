@@ -15,7 +15,7 @@ Wedding Invite is a single-page digital invitation for Dan & Maria's wedding. Gu
 
 ## Tech Stack
 
-- **Frontend:** Angular 22.2 (standalone, zoneless), TypeScript, plain CSS. The whole UI is `src/app/app.ts` / `app.html` / `app.css`
+- **Frontend:** Angular 22.3 (standalone, zoneless), TypeScript, plain CSS. The whole UI is `src/app/app.ts` / `app.html` / `app.css`
 - **Backend:** N/A
 - **Database / Storage:** N/A
 - **Tooling & Other:** Vitest + jsdom, ESLint (angular-eslint), Prettier, Firebase Hosting
