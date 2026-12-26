@@ -9,17 +9,20 @@ This file is the only agent doc. `README.md` and `Documentation/` are for people
 
 | Task | Command |
 |---|---|
-| Full check, starts nothing | `./build.sh` (`--skip-tests` for a faster one) |
+| Full check, starts nothing | `./build-test.sh` (`--skip-tests` for a faster one) |
+| Build only | `./build.sh` |
 | Unit tests | `npm test -- --watch=false` |
 | One spec | `npm test -- --watch=false --include='src/app/app.spec.ts'` |
 | Lint, format check, build | `npm run lint`, `npm run format:check`, `npm run build` |
 | Run the app | `./run.sh` (opens a browser) |
+| Deploy (the user's to run) | `./publish.sh` (`--dry-run` deploys nothing) |
 
 ## Environment
 
 - Dev server `http://localhost:4209`. Check the port before starting it.
 - All tests are in `src/app/app.spec.ts`. No e2e tests, no CI.
-- Production build: `dist/wedding-invite/browser`. `firebase deploy` is the user's to run and ships whatever is in `dist/`.
+- Production build: `dist/wedding-invite/browser`. `./publish.sh` runs the full check and deploys that fresh build.
+- The four root scripts are byte-identical in bakery-, crbrvs-, dan-frunza-, imalo-education-website and wedding-invite: change all five together.
 
 ## What to change together
 
