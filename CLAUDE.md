@@ -21,7 +21,7 @@ This file is the only agent doc. `README.md` and `Documentation/` are for people
 
 - Dev server `http://localhost:4209`. Check the port before starting it.
 - All tests are in `src/app/app.spec.ts`. No e2e tests, no CI.
-- Production build: `dist/wedding-invite/browser`. `./publish.sh` runs the full check and deploys that fresh build.
+- Production build: `dist/wedding-invite/browser`. `./publish.sh` makes it and deploys it, without checks or tests: `./build-test.sh` first.
 - The four root scripts are byte-identical in bakery-, crbrvs-, dan-frunza-, imalo-education-website and wedding-invite: change all five together.
 
 ## What to change together

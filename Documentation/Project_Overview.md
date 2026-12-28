@@ -122,8 +122,8 @@ No CSS framework, no icon library, no analytics and no email service: the page d
 ### Deploy
 
 ```bash
-./publish.sh           # full check, then deploys dist/wedding-invite/browser to the Firebase project in .firebaserc
-./publish.sh --dry-run # the same checks and build, deploys nothing
+./publish.sh           # builds, then deploys dist/wedding-invite/browser to the Firebase project in .firebaserc
+./publish.sh --dry-run # the same build, deploys nothing
 ```
 
 ### Where to change things
