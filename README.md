@@ -53,7 +53,8 @@ The scripts in the repo root do the usual steps for you:
 ```bash
 ./build.sh               # npm ci and the production build
 ./build-test.sh          # build.sh, then format check, lint and unit tests (--skip-tests to skip the tests)
-./publish.sh             # builds, then deploys to Firebase Hosting (--dry-run deploys nothing)
+./test.sh                # the same checks and tests, without the build
+./publish.sh             # builds, then puts the finished site in output/site/ (deploys nothing)
 ./run.sh                 # dev server, opened in your browser (runs npm ci first if node_modules is missing or outdated)
 ```
 
@@ -75,10 +76,11 @@ npm run build      # production build → dist/wedding-invite/browser
 To deploy (Firebase project in `.firebaserc`):
 
 ```bash
-./publish.sh
+./build.sh
+firebase deploy --only hosting
 ```
 
-It checks that you are logged in (`firebase login`) and that the project exists, asks you to type the project id, makes a production build and then deploys it. It runs no checks or tests: run `./build-test.sh` first.
+Log in first (`firebase login`), and run `./build-test.sh` for the checks and tests. The second command replaces the live site without asking, with whatever is in `dist/`. `./publish.sh` deploys nothing: it builds, then puts a copy of the finished site in `output/site/`.
 
 `firebase.json` serves `/calendar/**` with `Content-Type: text/calendar; charset=utf-8`. Without that header, some phones download the `.ics` as a generic file instead of offering to add the event.
 

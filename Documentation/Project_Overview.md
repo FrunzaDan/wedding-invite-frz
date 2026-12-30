@@ -117,13 +117,15 @@ No CSS framework, no icon library, no analytics and no email service: the page d
 ```bash
 ./build.sh             # npm ci and the production build
 ./build-test.sh        # build.sh, then format check, lint, tests (--skip-tests to skip tests)
+./test.sh              # the same checks and tests, without the build
 ```
 
-### Deploy
+### Publish and deploy
 
 ```bash
-./publish.sh           # builds, then deploys dist/wedding-invite/browser to the Firebase project in .firebaserc
-./publish.sh --dry-run # the same build, deploys nothing
+./publish.sh                   # builds, then puts the finished site in output/site/; deploys nothing
+./build.sh                     # makes the build to deploy
+firebase deploy --only hosting # deploys dist/wedding-invite/browser to the Firebase project in .firebaserc
 ```
 
 ### Where to change things

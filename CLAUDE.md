@@ -10,19 +10,21 @@ This file is the only agent doc. `README.md` and `Documentation/` are for people
 | Task | Command |
 |---|---|
 | Full check, starts nothing | `./build-test.sh` (`--skip-tests` for a faster one) |
+| The same checks and tests without the build | `./test.sh` |
 | Build only | `./build.sh` |
 | Unit tests | `npm test -- --watch=false` |
 | One spec | `npm test -- --watch=false --include='src/app/app.spec.ts'` |
 | Lint, format check, build | `npm run lint`, `npm run format:check`, `npm run build` |
 | Run the app | `./run.sh` (opens a browser) |
-| Deploy (the user's to run) | `./publish.sh` (`--dry-run` deploys nothing) |
+| Finished site in `output/site/`, deploys nothing | `./publish.sh` (builds first; no checks or tests) |
+| Deploy (the user's to run) | `firebase deploy --only hosting`, after a build |
 
 ## Environment
 
 - Dev server `http://localhost:4209`. Check the port before starting it.
 - All tests are in `src/app/app.spec.ts`. No e2e tests, no CI.
-- Production build: `dist/wedding-invite/browser`. `./publish.sh` makes it and deploys it, without checks or tests: `./build-test.sh` first.
-- The four root scripts are byte-identical in bakery-, crbrvs-, dan-frunza-, imalo-education-website and wedding-invite: change all five together.
+- Production build: `dist/wedding-invite/browser`. `firebase deploy --only hosting` ships whatever is in there, without asking. `./publish.sh` builds and copies it to `output/site/`.
+- The five root scripts and `scripts/common.sh` (steps, failure messages, tool checks) are byte-identical in bakery-, crbrvs-, dan-frunza-, imalo-education-website and wedding-invite: change all five together.
 
 ## What to change together
 
